@@ -1,0 +1,7 @@
+<ul class="tree-menu {{ menu_name }}">
+{% for node in menu_roots %}
+    {% include "tree_menu/_node.html" with node=node level=0 %}
+{% empty %}
+    <!-- пусто -->
+{% endfor %}
+</ul>

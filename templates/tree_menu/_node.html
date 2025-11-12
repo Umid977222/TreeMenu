@@ -1,0 +1,16 @@
+<li class="menu-item level-{{ level }} {% if node.expanded %}expanded{% endif %} {% if node.active %}active{% endif %}">
+    {% if node.url_resolved %}
+        <a href="{{ node.url_resolved }}">{{ node.title }}</a>
+    {% else %}
+        <span>{{ node.title }}</span>
+    {% endif %}
+
+    {% if node.children %}
+        {# показываем ul только если есть дети и либо expanded True (см. требования), либо можно всегда показывать по стилям #}
+        <ul class="children level-{{ level|add:1 }}">
+            {% for child in node.children %}
+                {% include "tree_menu/_node.html" with node=child level=level|add:1 %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>

@@ -1,0 +1,17 @@
+{% load menu_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка меню</title>
+</head>
+<body>
+    <header>
+        <h2>Навигация:</h2>
+        {% draw_menu 'main_menu' %}
+    </header>
+
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
